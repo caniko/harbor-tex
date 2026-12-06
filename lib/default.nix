@@ -23,4 +23,10 @@ in {
   inherit (texlive) mkTexlive;
   inherit (shell) mkTexDevShell;
   inherit (document) mkLatexDocument;
+  mkTexLsp = {
+    pkgs,
+    texlab ? pkgs.texlab,
+  }: {
+    inherit texlab;
+  };
 }
